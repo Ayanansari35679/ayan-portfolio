@@ -12,7 +12,9 @@ const prefersReducedMotion = window.matchMedia(
 ).matches;
 
 function startPortfolio() {
+
   if (!loader || !num || !hello) {
+    console.error("Loader elements not found!");
     document.body.classList.add("portfolio-ready");
     return;
   }
@@ -20,6 +22,8 @@ function startPortfolio() {
   if (prefersReducedMotion) {
     num.textContent = "100%";
     loader.classList.add("done");
+    hello.classList.remove("active", "leave");
+    hello.setAttribute("aria-hidden", "true");
     document.body.classList.add("portfolio-ready");
     return;
   }
@@ -27,26 +31,33 @@ function startPortfolio() {
   let n = 0;
 
   const timer = setInterval(() => {
+
     n += Math.ceil(Math.random() * 7);
 
     if (n >= 100) {
+
       n = 100;
       clearInterval(timer);
 
       num.textContent = "100%";
 
       setTimeout(() => {
+
         loader.classList.add("done");
+
         hello.classList.add("active");
         hello.setAttribute("aria-hidden", "false");
 
         setTimeout(() => {
+
           hello.classList.add("leave");
           document.body.classList.add("portfolio-ready");
 
           setTimeout(() => {
+
             hello.classList.remove("active", "leave");
             hello.setAttribute("aria-hidden", "true");
+
           }, 1200);
 
         }, 2100);
@@ -54,10 +65,13 @@ function startPortfolio() {
       }, 650);
 
     } else {
+
       num.textContent = n + "%";
+
     }
 
   }, 35);
+
 }
 
 startPortfolio();
@@ -69,14 +83,17 @@ startPortfolio();
 
 const cursor = document.getElementById("cursor");
 
-const isTouchDevice =
-  window.matchMedia("(pointer: coarse)").matches;
+const isTouchDevice = window.matchMedia(
+  "(pointer: coarse)"
+).matches;
 
 if (cursor && !isTouchDevice) {
 
   window.addEventListener("mousemove", (e) => {
+
     cursor.style.left = e.clientX + "px";
     cursor.style.top = e.clientY + "px";
+
   });
 
   document.querySelectorAll(
@@ -94,7 +111,9 @@ if (cursor && !isTouchDevice) {
   });
 
 } else if (cursor) {
+
   cursor.style.display = "none";
+
 }
 
 
@@ -112,8 +131,10 @@ if ("IntersectionObserver" in window) {
       entries.forEach((entry) => {
 
         if (entry.isIntersecting) {
+
           entry.target.classList.add("show");
           obs.unobserve(entry.target);
+
         }
 
       });
@@ -221,16 +242,21 @@ if (menuBtn && nav) {
     const isOpen = nav.classList.toggle("open");
 
     menuBtn.classList.toggle("active", isOpen);
-    menuBtn.setAttribute("aria-expanded", String(isOpen));
+
+    menuBtn.setAttribute(
+      "aria-expanded",
+      String(isOpen)
+    );
 
   });
 
-  nav.querySelectorAll("a").forEach((link) => {
+  nav.querySelectorAll("nav a").forEach((link) => {
 
     link.addEventListener("click", () => {
 
       nav.classList.remove("open");
       menuBtn.classList.remove("active");
+
       menuBtn.setAttribute("aria-expanded", "false");
 
     });
@@ -286,7 +312,4 @@ if (portrait && !isTouchDevice && !prefersReducedMotion) {
 
   });
 
-}
-
-  });
 }
